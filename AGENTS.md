@@ -4,7 +4,7 @@
   `stratus`, `vessel`, `jot` ni `folio/stratus`. `ci/check_layering.sh` lo
   prueba con depfiles (dos probes: el core y el manifiesto). Los adapters
   viven en `src/folio/stratus.nim`, `src/folio/build.nim`,
-  `src/folio/assets.nim`.
+  `src/folio/assets.nim`. `folio/elements` es core: sólo envuelve `el`.
 - **No hay plugin ni parser.** Una vista es `proc name(v: T): Doc`.
   `src/deps/` y `src/folio/parse.nim` no existen; si alguien los reinstaura,
   es una decisión de arquitectura, no un refactor.

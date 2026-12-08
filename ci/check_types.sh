@@ -24,6 +24,14 @@ let u = User(name: "x")
 discard el("p", [u], [])
 EOF
 
+cat > "$tmp/probe3.nim" <<'EOF'
+import folio
+type User = object
+  name: string
+let u = User(name: "x")
+discard p([], u)
+EOF
+
 cd "$root"
 if "$nimony" c -p:"$root/src" --nimcache:"$tmp/nimcache" "$tmp/probe.nim" >"$tmp/out" 2>&1; then
   echo "folio-types: FAIL (a non-Doc child compiled)"
@@ -42,6 +50,16 @@ fi
 if ! grep -Eq 'Attr|Type mismatch' "$tmp/out2"; then
   echo "folio-types: FAIL (the attribute error does not mention Attr or the mismatch)"
   head -5 "$tmp/out2"
+  exit 1
+fi
+
+if "$nimony" c -p:"$root/src" --nimcache:"$tmp/nimcache3" "$tmp/probe3.nim" >"$tmp/out3" 2>&1; then
+  echo "folio-types: FAIL (a non-Doc child compiled through a tag helper)"
+  exit 1
+fi
+if ! grep -Eq 'Doc|Type mismatch' "$tmp/out3"; then
+  echo "folio-types: FAIL (the tag helper error does not mention Doc or the mismatch)"
+  head -5 "$tmp/out3"
   exit 1
 fi
 echo "folio-types: ok"

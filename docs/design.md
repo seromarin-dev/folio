@@ -57,7 +57,9 @@ así que no hay orden de declaración: una página puede aparecer antes que el
 layout que llama. Los tipos sí deben preceder a su uso.
 
 Hay exactamente un `el`. Un segundo `el(tag, kids)` haría ambiguo
-`el("br", [])`.
+`el("br", [])`. Los helpers de `folio/elements` no son una segunda forma de
+construir elementos: son `el` con el primer argumento ya escrito, y por eso
+heredan el mismo chequeo, los mismos voids y el mismo render.
 
 ## Modelo de datos
 
