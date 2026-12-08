@@ -53,6 +53,11 @@
   no escribió no se borra nunca.
 - **Nada de `mount("/", …)`**; `siteRouter` devuelve un grupo y se monta con
   `mount(sub)`.
+- **Los nombres de tags entran a la resolución por firma.** `import folio`
+  trae los helpers de `folio/elements`; una `let` local o un proc homónimo
+  de otra firma conviven con el helper. No definas un proc con la firma
+  `(attrs, kids...)` y nombre de tag: la llamada se vuelve ambigua. Ante un
+  choque, calificar con `import folio/elements as elements`.
 - **`text`/`empty` colisionan con `stratus/http`.** Ese módulo exporta
   `text(s, status)` y `empty(status)` (Response); folio exporta `text(...)`
   y `empty` (Doc). Un módulo que importa ambos debe calificar

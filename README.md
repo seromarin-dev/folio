@@ -14,6 +14,9 @@ assets en stratus. Ningún literal se declara dos veces.
 
 ```nim
 # tests/test_tags.nim — la misma vista, con los helpers en vez de `el`
+type Nav = object
+  current: string
+
 proc nav*(v: Nav): Doc =
   nav([cls("nav"), data("current", v.current)],
      a([href("/")], text("Inicio")),
@@ -65,6 +68,13 @@ Nota de nombres: `stratus/http` exporta `text`/`empty` de Response y folio
 los de Doc; un módulo que importa ambos califica (`doc.text(...)`) o importa
 sólo lo que necesita. Ver [docs/adapters.md](docs/adapters.md).
 
+`import folio` también trae los ~115 helpers de tags (`p`, `a`, `link`, …)
+a la resolución de sobrecargas. Como es por firma, una `let` local con ese
+nombre y un proc homónimo de otra firma conviven con el helper (ver
+`tests/test_tags.nim`); el choque real es una sobrecarga con la misma firma
+`(attrs, kids)`, que el compilador marca ambigua. La salida es renombrar o
+calificar: `import folio/elements as elements` y `elements.link([])`.
+
 Los tags que chocan con palabras clave de Nim llevan sufijo `Tag`
 (`divTag`, `objectTag`, `templateTag`, `varTag`). `style`, `cite` y `data`
 existen como atributo y como elemento; el primer argumento elige la
@@ -83,7 +93,7 @@ hijos `text()` ya no es error de compilación: es convención (datos en
 
 ## Estado
 
-v0.2: `Doc` + DSL `el`/`doc` + helpers de tags HTML, vocabulario de atributos,
+v0.3: `Doc` + DSL `el`/`doc` + helpers de tags HTML, vocabulario de atributos,
 `Site` único, writer estático, adapter stratus completo (rutas, assets con
 cache inmutable, shell Inertia, faults HTML), ejemplo de un archivo dos modos
 en [examples/site](examples/site) y ejemplo de sólo tags en

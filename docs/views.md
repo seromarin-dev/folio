@@ -6,6 +6,9 @@ de plantilla: todo lo que sigue está en `examples/site/site.nim`, en
 `examples/tags/tags.nim` o en los tests, compilando.
 
 ```nim
+type Nav = object
+  current: string
+
 proc nav*(v: Nav): Doc =
   nav([cls("nav"), data("current", v.current)],
      a([href("/")], text("Inicio")),
@@ -16,8 +19,10 @@ proc nav*(v: Nav): Doc =
 ## Elementos y fragmentos
 
 - `tag(attrs, kids...)` — cada elemento HTML estándar es un proc:
-  `p`, `a`, `img`, `section`, `ul`, … Atributos primero (pueden ser `[]`),
-  hijos después, sin corchetes.
+  `p`, `a`, `section`, `ul`, … Atributos primero (pueden ser `[]`),
+  hijos después, sin corchetes. Los void (`br`, `img`, `input`, …) sólo
+  toman atributos: `br([])`, `img([src("/x.svg")])` — un hijo no compila,
+  en vez de perderse en silencio al renderizar.
 - `el(tag, attrs, kids...)` — el fallback para custom elements, tags
   obsoletos o un tag que sólo existe en runtime. Mantiene la misma firma.
 - `doc(kids...)` — un fragmento: el cuerpo de una página o el argumento de un
@@ -36,6 +41,13 @@ Los tags que chocan con palabras clave de Nim llevan sufijo `Tag`:
 existen como atributo y como elemento; el primer argumento elige la
 sobrecarga. `svg` y `math` también tienen helper: son los contenedores que
 HTML admite; los hijos internos de esos lenguajes siguen yendo por `el`.
+
+Los nombres de tags entran a la resolución de sobrecargas, que es por firma:
+una `let link = "/docs"` local o un proc `link(label: string)` propio no
+tapan al helper `link(attrs)` — el compilador elige por los argumentos
+(`tests/test_tags.nim` lo afirma). El choque verdadero es un proc propio
+con la misma firma `(attrs, kids...)`: la llamada queda ambigua y hay que
+renombrar o calificar con `import folio/elements as elements`.
 
 El chequeo es el tipo del parámetro: `kids: varargs[Doc]`. Un `User` en
 posición de hijo no compila (`ci/check_types.sh`), y los escalares que sí

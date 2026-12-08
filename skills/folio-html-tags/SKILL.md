@@ -16,6 +16,11 @@ import folio
 
 Los helpers ya vienen con el paquete; no hace falta importar otro módulo.
 
+Sus nombres entran en la resolución de sobrecargas por firma: una variable
+local `let link = ...` o un proc `link(label)` tuyo no tapan al helper
+`link(attrs)`. Sólo choca una sobrecarga con la misma firma; ahí renombrás
+o calificás con `import folio/elements as elements`.
+
 ## Forma de llamada
 
 ```nim
@@ -27,7 +32,8 @@ img([src("/x.svg"), attr("alt", "x")])
 - Atributos primero, hijos después.
 - `[]` significa “sin atributos”; no se omite.
 - Una `seq[Doc]` llena el slot de hijos sin corchetes.
-- Los void elements se escriben igual: `br([])`, `hr([])`, `img([...])`.
+- Los void elements no aceptan hijos, ni siquiera como parámetro:
+  `br([])`, `hr([])`, `img([...])` — pasarles un hijo no compila.
 
 ## Keywords de Nim
 
