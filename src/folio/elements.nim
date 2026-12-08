@@ -4,6 +4,10 @@
 ## vocabulary, the same escaping rules and the same renderer. A tag name that
 ## collides with a Nim keyword gets a `Tag` suffix (`divTag`, `objectTag`,
 ## `templateTag`, `varTag`); everything else keeps the HTML spelling.
+##
+## Void elements (`br`, `img`, `input`, ...) take only `attrs`: HTML gives
+## them no children, so the signature makes a kid a compile error instead of
+## letting `el` silently drop it at render time.
 
 import ./doc
 
@@ -18,14 +22,14 @@ proc head*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
 proc body*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
   el("body", attrs, kids)
 
-proc base*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
-  el("base", attrs, kids)
+proc base*(attrs: openArray[Attr]): Doc =
+  el("base", attrs)
 
-proc link*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
-  el("link", attrs, kids)
+proc link*(attrs: openArray[Attr]): Doc =
+  el("link", attrs)
 
-proc meta*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
-  el("meta", attrs, kids)
+proc meta*(attrs: openArray[Attr]): Doc =
+  el("meta", attrs)
 
 proc style*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
   el("style", attrs, kids)
@@ -104,8 +108,8 @@ proc figcaption*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
 proc figure*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
   el("figure", attrs, kids)
 
-proc hr*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
-  el("hr", attrs, kids)
+proc hr*(attrs: openArray[Attr]): Doc =
+  el("hr", attrs)
 
 proc li*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
   el("li", attrs, kids)
@@ -142,8 +146,8 @@ proc bdi*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
 proc bdo*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
   el("bdo", attrs, kids)
 
-proc br*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
-  el("br", attrs, kids)
+proc br*(attrs: openArray[Attr]): Doc =
+  el("br", attrs)
 
 proc cite*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
   el("cite", attrs, kids)
@@ -211,31 +215,31 @@ proc u*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
 proc varTag*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
   el("var", attrs, kids)
 
-proc wbr*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
-  el("wbr", attrs, kids)
+proc wbr*(attrs: openArray[Attr]): Doc =
+  el("wbr", attrs)
 
 # ------------------------------------------------------------- media/embed --
 
-proc area*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
-  el("area", attrs, kids)
+proc area*(attrs: openArray[Attr]): Doc =
+  el("area", attrs)
 
 proc audio*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
   el("audio", attrs, kids)
 
-proc img*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
-  el("img", attrs, kids)
+proc img*(attrs: openArray[Attr]): Doc =
+  el("img", attrs)
 
 proc map*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
   el("map", attrs, kids)
 
-proc track*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
-  el("track", attrs, kids)
+proc track*(attrs: openArray[Attr]): Doc =
+  el("track", attrs)
 
 proc video*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
   el("video", attrs, kids)
 
-proc embed*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
-  el("embed", attrs, kids)
+proc embed*(attrs: openArray[Attr]): Doc =
+  el("embed", attrs)
 
 proc iframe*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
   el("iframe", attrs, kids)
@@ -246,8 +250,8 @@ proc objectTag*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
 proc picture*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
   el("picture", attrs, kids)
 
-proc source*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
-  el("source", attrs, kids)
+proc source*(attrs: openArray[Attr]): Doc =
+  el("source", attrs)
 
 proc svg*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
   el("svg", attrs, kids)
@@ -277,8 +281,8 @@ proc ins*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
 proc caption*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
   el("caption", attrs, kids)
 
-proc col*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
-  el("col", attrs, kids)
+proc col*(attrs: openArray[Attr]): Doc =
+  el("col", attrs)
 
 proc colgroup*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
   el("colgroup", attrs, kids)
@@ -318,8 +322,8 @@ proc fieldset*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
 proc form*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
   el("form", attrs, kids)
 
-proc input*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
-  el("input", attrs, kids)
+proc input*(attrs: openArray[Attr]): Doc =
+  el("input", attrs)
 
 proc label*(attrs: openArray[Attr]; kids: varargs[Doc]): Doc =
   el("label", attrs, kids)

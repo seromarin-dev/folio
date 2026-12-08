@@ -43,7 +43,7 @@ proc page*(v: TagsDemo): Doc =
               button([attr("type", "submit")], text("Ir")))),
           details([],
             summary([], text("¿Y si necesito un custom element?")),
-            p([], text("Usá el, igual que antes.")),
+            p([], text("Usá el(...), igual que antes.")),
             el("folio-card", [data("kind", "demo")], text("custom element")))),
         footer([], text("el queda como fallback, no como obligación.")))))
 

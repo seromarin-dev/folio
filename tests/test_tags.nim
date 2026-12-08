@@ -1,4 +1,5 @@
 import folio
+import folio/elements as elements
 import ./harness
 
 # Every helper is the same element `el` would build: same tag, same attrs,
@@ -203,6 +204,21 @@ eqStr(render(cite([], text("x"))), "<cite>x</cite>", "cite element")
 eqStr(render(divTag([data("kind", "x")], text("y"))),
       "<div data-kind=\"x\">y</div>", "data attribute")
 eqStr(render(data([], text("x"))), "<data>x</data>", "data element")
+
+# Tag helpers join overload resolution by signature: a same-named local and
+# a same-named proc with another signature coexist with the helper, and the
+# module-qualified spelling stays available as the remedy for a true clash.
+proc link(label: string): string = "user:" & label
+
+proc shadowDemo(): string =
+  let link = "/docs"
+  result = render(link([]))
+  result &= "|" & link("/x")
+  result &= "|" & link
+  result &= "|" & render(elements.link([]))
+
+eqStr(shadowDemo(), "<link>|user:/x|/docs|<link>",
+      "helpers coexist with same-named local and proc")
 
 # `el` is still the escape hatch for custom elements and obsolete tags.
 eqStr(render(el("folio-card", [data("kind", "demo")], text("x"))),
